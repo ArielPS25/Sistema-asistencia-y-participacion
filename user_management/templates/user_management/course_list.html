@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Gestión de Usuarios || Ver Curso{% endblock %}
+
+{% block content %}
+<style>
+.wrap { max-width:1100px; margin:20px auto; padding:16px }
+.header { display:flex; justify-content:space-between; align-items:center; margin-bottom:18px }
+.header h2{ margin:0; font-weight:700; color:#111827 }
+.btn-back { background:#111827; color:#fff; padding:8px 12px; border-radius:8px; text-decoration:none }
+table { width:100%; border-collapse:collapse; margin-top:12px }
+th, td { padding:8px 10px; border:1px solid rgba(15,23,42,0.06) }
+th { background:#e6eefc; text-align:left }
+tbody td { background: #fbfdff; }
+
+.actions { display:flex; gap:8px; align-items:center; }
+.actions a, .actions button { margin:0 }
+
+/* Botón Editar - Azul claro */
+.btn-edit {
+  background: #0ea5e9;
+  color: #fff;
+  padding: 6px 14px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s;
+  display: inline-block;
+}
+
+.btn-edit:hover {
+  background: #0284c7;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(14, 165, 233, 0.3);
+}
+
+/* Botón Eliminar - Rojo */
+.btn-delete {
+  background: #ef4444;
+  color: #fff;
+  padding: 6px 14px;
+  border-radius: 6px;
+  border: none;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-delete:hover {
+  background: #dc2626;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(239, 68, 68, 0.3);
+}
+
+</style>
+
+<div class="wrap">
+  <div class="header">
+    <h2>Gestión de Usuarios || Ver Curso</h2>
+    <a href="{% url 'user_management:management_home' %}" class="btn-back">Regresar</a>
+  </div>
+
+  <h3>Cursos Activos</h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nombre Curso</th>
+        <th>Aula</th>
+        <th>Sesión</th>
+        <th>Profesor</th>
+        <th>Horario</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+        {% for r in rows %}
+        <tr>
+          <td>{{ forloop.counter }}</td>
+          <td>{{ r.name }}</td>
+          <td>{{ r.aula }}</td>
+          <td>{{ r.session }}</td>
+          <td>{{ r.professor }}</td>
+          <td>{{ r.horario }}</td>
+          <td class="actions">
+            <a class="btn-edit" href="{% url 'user_management:course_edit' r.course_id %}">Editar</a>
+            <form method="post" action="{% url 'user_management:course_delete' r.course_id %}" style="display:inline" class="delete-course-form">
+              {% csrf_token %}
+              <button type="submit" class="btn-delete">Eliminar</button>
+            </form>
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="7">No hay cursos registrados</td></tr>
+        {% endfor %}
+    </tbody>
+  </table>
+
+  <script>
+    // Add simple confirmation for delete actions
+    document.addEventListener('DOMContentLoaded', function () {
+      document.querySelectorAll('.delete-course-form').forEach(function (form) {
+        form.addEventListener('submit', function (e) {
+          if (!confirm('¿Estás seguro de eliminar este curso? Esta acción no se puede deshacer.')) {
+            e.preventDefault();
+          }
+        });
+      });
+    });
+  </script>
+</div>
+
+{% endblock %}

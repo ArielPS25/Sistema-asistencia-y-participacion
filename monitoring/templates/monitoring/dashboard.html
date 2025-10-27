@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Dashboard de Monitoreo{% endblock %}
+
+{% block content %}
+<div class="wrap" style="max-width:1100px; margin:20px auto;">
+  <div class="page-header">
+    <h2>Dashboard de Monitoreo</h2>
+  </div>
+
+  <div style="display:flex; gap:16px; flex-wrap:wrap;">
+    <div style="flex:1; min-width:320px; background:#fff; padding:16px; border-radius:8px; box-shadow:0 6px 18px rgba(0,0,0,0.04)">
+      <h3>Monitoreo en tiempo real</h3>
+      <p>Ver sesiones activas y acceder al monitor en vivo.</p>
+      <a href="{% url 'monitoring:realtime_monitor' %}" class="btn btn-primary">Ir al Monitor</a>
+    </div>
+
+    <div style="flex:1; min-width:320px; background:#fff; padding:16px; border-radius:8px; box-shadow:0 6px 18px rgba(0,0,0,0.04)">
+      <h3>Reconocimientos recientes</h3>
+      {% if recent_recognitions %}
+        <ul>
+          {% for r in recent_recognitions %}
+            <li>{{ r.student_first_name }} {{ r.student_last_name }} - {{ r.timestamp }}</li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p>No hay reconocimientos recientes.</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

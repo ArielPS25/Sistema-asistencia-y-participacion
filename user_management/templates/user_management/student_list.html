@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Lista de Estudiantes{% endblock %}
+
+{% block content %}
+<style>
+.wrap { max-width:1100px; margin:20px auto; padding:16px }
+.header { display:flex; justify-content:space-between; align-items:center; margin-bottom:18px }
+.btn-back { background:#111827; color:#fff; padding:8px 12px; border-radius:8px; text-decoration:none }
+table { width:100%; border-collapse:collapse; margin-top:12px }
+th, td { padding:8px 10px; border:1px solid rgba(15,23,42,0.06) }
+th { background:#e6eefc; text-align:left }
+tbody td { background: #fbfdff; }
+.actions { display:flex; gap:8px; align-items:center; }
+.actions a, .actions button { margin:0 }
+
+/* Botón Editar - Azul claro */
+.btn-edit {
+  background: #0ea5e9;
+  color: #fff;
+  padding: 6px 14px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s;
+  display: inline-block;
+}
+
+.btn-edit:hover {
+  background: #0284c7;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(14, 165, 233, 0.3);
+}
+
+/* Botón Eliminar - Rojo */
+.btn-delete {
+  background: #ef4444;
+  color: #fff;
+  padding: 6px 14px;
+  border-radius: 6px;
+  border: none;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-delete:hover {
+  background: #dc2626;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(239, 68, 68, 0.3);
+}
+</style>
+
+<div class="wrap">
+  <div class="header">
+    <h2>Estudiantes</h2>
+    <a href="{% url 'user_management:management_home' %}" class="btn-back">Regresar</a>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nombres</th>
+        <th>Apellidos</th>
+        <th>Curso</th>
+        <th>Aula</th>
+        <th>Email</th>
+        <th>Foto Estudiante</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in rows %}
+      <tr>
+        <td>{{ r.student_id }}</td>
+        <td>{{ r.first_name }}</td>
+        <td>{{ r.last_name }}</td>
+        <td>{{ r.course }}</td>
+        <td>{{ r.aula }}</td>
+        <td><a href="mailto:{{ r.email }}">{{ r.email }}</a></td>
+        <td><a href="{% url 'user_management:student_detail' r.id %}">Ver Imagen</a></td>
+        <td class="actions">
+          <a class="btn-edit" href="{% url 'user_management:student_edit' r.id %}">Editar</a>
+          <form method="post" action="{% url 'user_management:student_delete' r.id %}" style="display:inline">
+            {% csrf_token %}
+            <button class="btn-delete" type="submit">Eliminar</button>
+          </form>
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="8">No hay estudiantes registrados</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<script>
+  // Add simple confirmation for student delete actions
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('form[action*="student_delete"]').forEach(function (form) {
+      form.addEventListener('submit', function (e) {
+        if (!confirm('¿Estás seguro de eliminar este estudiante? Esta acción no se puede deshacer.')) {
+          e.preventDefault();
+        }
+      });
+    });
+  });
+</script>
+
+{% endblock %}

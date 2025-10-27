@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Gestión de Usuarios{% endblock %}
+
+{% block content %}
+<style>
+/* Página estilo tarjeta similar al mockup */
+.mg-container { max-width: 1100px; margin: 20px auto; padding: 16px; }
+.mg-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; }
+.mg-header h2 { margin:0; font-weight:700; color:#111827; }
+.mg-back { background:#111827; color:#fff; padding:8px 12px; border-radius:8px; text-decoration:none; }
+
+.mg-cards { display:grid; grid-template-columns:1fr; gap:18px; }
+.mg-card { background:#fff; border-radius:8px; padding:22px; display:flex; gap:20px; align-items:center; box-shadow:0 6px 20px rgba(16,24,40,0.06); }
+.mg-card .icon { width:120px; height:120px; display:flex; align-items:center; justify-content:center; border-radius:10px; }
+.mg-card img { width:100%; height:100%; object-fit:contain; }
+.mg-card .content { flex:1; }
+.mg-card h3 { margin:0; font-size:1.15rem; font-weight:700; }
+.mg-card p { margin:6px 0 0; color:#6b7280; }
+
+.mg-actions { margin-top:12px; display:flex; gap:12px; }
+.btn { display:inline-block; padding:8px 14px; border-radius:8px; text-decoration:none; color:#111827; background:#fff; border:1px solid rgba(17,24,39,0.08); }
+.btn.dark { background:#111827; color:#fff; border:none; }
+.btn.primary { background:#111827; color:#fff; }
+
+@media(min-width:700px){ .mg-cards{ grid-template-columns: 1fr; } }
+</style>
+
+<div class="mg-container">
+  <div class="mg-header">
+    <h2>Gestión de Usuarios</h2>
+    <a href="{% url 'user_management:home' %}" class="mg-back">Regresar</a>
+  </div>
+
+  {% comment %} Bloque 1: Ver estudiantes {% endcomment %}
+  <div class="mg-cards">
+    <div class="mg-card">
+      <div class="icon" style="background:#f8fafc;">
+        <img src="/media/module_options/images/estudiantas.png" alt="Ver estudiantes">
+      </div>
+      <div class="content">
+        <h3>Ver estudiantes</h3>
+        <p>Visualización de perfiles de estudiantes matriculados en el respectivo curso.</p>
+      </div>
+      <div class="mg-actions">
+        <a class="btn dark" href="{% url 'user_management:student_list' %}">Ir a Estudiantes</a>
+      </div>
+    </div>
+
+    <div class="mg-card">
+      <div class="icon" style="background:#fdf2f8;">
+        <img src="/media/module_options/images/aula.png" alt="Ver curso">
+      </div>
+      <div class="content">
+        <h3>Ver curso</h3>
+        <p>Visualización de cursos registrados para la asignación en los perfiles estudiantiles.</p>
+      </div>
+      <div class="mg-actions">
+        <a class="btn dark" href="{% url 'user_management:course_list' %}">Ir a Cursos</a>
+      </div>
+    </div>
+
+    <div class="mg-card">
+      <div class="icon" style="background:#f8f5ff;">
+        <img src="/media/module_options/images/admin.png" alt="Administración">
+      </div>
+      <div class="content">
+        <h3>Administración</h3>
+        <p>Gestión de formulario para el control del sistema.</p>
+        <div style="margin-top:8px;">
+          <a class="btn dark" href="{% url 'user_management:course_create' %}">Registro Curso</a>
+          <a class="btn dark" href="{% url 'user_management:student_create' %}">Matriculación Estudiante</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}

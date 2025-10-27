@@ -1,0 +1,437 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<style>
+/* Fondo con gradiente animado */
+.login-viewport {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  position: relative;
+  overflow: hidden;
+  padding: 20px;
+}
+
+/* Efecto de ondas en el fondo */
+.login-viewport::before,
+.login-viewport::after {
+  content: '';
+  position: absolute;
+  width: 140%;
+  height: 140%;
+  border-radius: 45%;
+  opacity: 0.08;
+}
+
+.login-viewport::before {
+  background: radial-gradient(circle, rgba(255,255,255,0.4) 0%, transparent 70%);
+  top: -70%;
+  left: -20%;
+  animation: wave 15s ease-in-out infinite;
+}
+
+.login-viewport::after {
+  background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+  bottom: -70%;
+  right: -20%;
+  animation: wave 20s ease-in-out infinite reverse;
+}
+
+@keyframes wave {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  25% { transform: translate(5%, 5%) rotate(5deg); }
+  50% { transform: translate(10%, -5%) rotate(10deg); }
+  75% { transform: translate(-5%, 5%) rotate(-5deg); }
+}
+
+/* Card de login mejorado */
+.login-card {
+  position: relative;
+  z-index: 10;
+  background: white;
+  border-radius: 24px;
+  box-shadow: 
+    0 20px 60px rgba(0, 0, 0, 0.3),
+    0 0 0 1px rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  animation: fadeInUp 0.6s ease-out;
+  max-width: 440px;
+  width: 100%;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Header del card */
+.login-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 32px 30px;
+  text-align: center;
+  border: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.login-header::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+  animation: rotate 20s linear infinite;
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.login-header h3 {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  position: relative;
+  z-index: 1;
+}
+
+/* Body del card */
+.login-body {
+  padding: 36px 32px 32px;
+}
+
+/* Grupo de input */
+.input-group-modern {
+  margin-bottom: 20px;
+}
+
+/* Labels modernos */
+.form-label {
+  font-weight: 600;
+  color: #4b5563;
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+  display: block;
+  transition: color 0.3s ease;
+}
+
+/* Wrapper del input con icono */
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* Inputs modernos */
+.form-control {
+  border-radius: 12px;
+  border: 2px solid #e5e7eb;
+  padding: 12px 16px 12px 46px;
+  font-size: 0.98rem;
+  transition: all 0.3s ease;
+  background: #f9fafb;
+  width: 100%;
+  color: #1f2937;
+}
+
+.form-control:focus {
+  border-color: #667eea;
+  background: white;
+  box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+  outline: none;
+}
+
+.form-control::placeholder {
+  color: #9ca3af;
+  font-size: 0.92rem;
+}
+
+/* Iconos dentro de los inputs */
+.input-icon {
+  position: absolute;
+  left: 15px;
+  color: #9ca3af;
+  pointer-events: none;
+  transition: all 0.3s ease;
+  font-size: 1.15rem;
+  z-index: 1;
+}
+
+.input-group-modern:focus-within .input-icon {
+  color: #667eea;
+  transform: scale(1.08);
+}
+
+.input-group-modern:focus-within .form-label {
+  color: #667eea;
+}
+
+/* Contenedor de "olvidaste contraseña" */
+.forgot-password-container {
+  text-align: right;
+  margin-top: 12px;
+  margin-bottom: 24px;
+}
+
+/* Link de olvidar contraseña */
+.forgot-password {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #667eea;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  position: relative;
+  padding: 2px 0;
+}
+
+.forgot-password::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -1px;
+  left: 0;
+  background: linear-gradient(90deg, #667eea, #764ba2);
+  transition: width 0.3s ease;
+}
+
+.forgot-password:hover {
+  color: #5568d3;
+  gap: 7px;
+}
+
+.forgot-password:hover::after {
+  width: 100%;
+}
+
+.forgot-password-icon {
+  font-size: 0.8rem;
+  transition: transform 0.3s ease;
+}
+
+.forgot-password:hover .forgot-password-icon {
+  transform: translateX(2px);
+}
+
+/* Botón de inicio de sesión */
+.btn-login {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+  border-radius: 12px;
+  padding: 14px;
+  font-weight: 600;
+  font-size: 1.02rem;
+  letter-spacing: 0.3px;
+  transition: all 0.3s cubic-bezier(.2,.9,.3,1);
+  box-shadow: 
+    0 4px 15px rgba(102, 126, 234, 0.4),
+    0 0 0 1px rgba(255,255,255,0.1) inset;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+}
+
+.btn-login::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  transition: left .6s;
+}
+
+.btn-login:hover::before {
+  left: 100%;
+}
+
+.btn-login:hover {
+  background: linear-gradient(135deg, #5568d3 0%, #6b3a91 100%);
+  transform: translateY(-2px);
+  box-shadow: 
+    0 8px 25px rgba(102, 126, 234, 0.5),
+    0 0 0 1px rgba(255,255,255,0.2) inset;
+}
+
+.btn-login:active {
+  transform: translateY(0);
+}
+
+/* Alerts de mensajes */
+.alert {
+  border-radius: 12px;
+  border: none;
+  padding: 13px 16px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  animation: slideDown 0.4s ease-out;
+  font-size: 0.9rem;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.alert-success {
+  background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+  color: #065f46;
+  border-left: 4px solid #10b981;
+}
+
+.alert-error, .alert-danger {
+  background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+  color: #991b1b;
+  border-left: 4px solid #ef4444;
+}
+
+.alert-warning {
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+  color: #92400e;
+  border-left: 4px solid #f59e0b;
+}
+
+.alert-info {
+  background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+  color: #1e40af;
+  border-left: 4px solid #3b82f6;
+}
+
+/* Errores de formulario */
+.text-danger {
+  color: #dc2626 !important;
+  font-size: 0.82rem;
+  margin-top: 6px;
+  display: block;
+  padding-left: 46px;
+  font-weight: 500;
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+  .login-header {
+    padding: 28px 24px;
+  }
+
+  .login-header h3 {
+    font-size: 1.5rem;
+  }
+  
+  .login-body {
+    padding: 28px 24px 24px;
+  }
+  
+  .forgot-password {
+    font-size: 0.85rem;
+  }
+
+  .form-control {
+    padding: 11px 14px 11px 42px;
+    font-size: 0.95rem;
+  }
+
+  .input-icon {
+    font-size: 1.08rem;
+    left: 13px;
+  }
+
+  .btn-login {
+    padding: 13px;
+    font-size: 0.98rem;
+  }
+}
+
+@media (min-width: 577px) and (max-width: 768px) {
+  .login-card {
+    max-width: 420px;
+  }
+}
+</style>
+
+<div class="login-viewport">
+    <div class="login-card">
+        <div class="card-header login-header">
+            <h3>{{ title }}</h3>
+        </div>
+        <div class="card-body login-body">
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <form method="post" novalidate>
+                {% csrf_token %}
+                
+                <div class="input-group-modern">
+                    <label for="{{ form.username.id_for_label }}" class="form-label">
+                        Usuario👤
+                    </label>
+                    <div class="input-wrapper">
+                        {{ form.username }}
+                    </div>
+                    {% if form.username.errors %}
+                        <span class="text-danger">
+                            {% for error in form.username.errors %}{{ error }}{% endfor %}
+                        </span>
+                    {% endif %}
+                </div>
+                
+                <div class="input-group-modern">
+                    <label for="{{ form.password.id_for_label }}" class="form-label">
+                        Contraseña🔒
+                    </label>
+                    <div class="input-wrapper">
+                        {{ form.password }}
+                    </div>
+                    {% if form.password.errors %}
+                        <span class="text-danger">
+                            {% for error in form.password.errors %}{{ error }}{% endfor %}
+                        </span>
+                    {% endif %}
+                </div>
+
+                <div class="forgot-password-container">
+                    <a href="#" class="forgot-password">
+                        ¿Olvidaste tu contraseña?
+                        <span class="forgot-password-icon">→</span>
+                    </a>
+                </div>
+                
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-login text-white">Iniciar Sesión</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
